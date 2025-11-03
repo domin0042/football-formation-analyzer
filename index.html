@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Formation Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Football Formation Analyzer</h1>
+            <p>Explore formations, transitions, and tactical analysis</p>
+        </header>
+
+        <div class="main-content">
+            <div class="formation-controls">
+                <div class="formation-selector">
+                    <h3>Select Base Formation</h3>
+                    <select id="base-formation">
+                        <option value="4-4-2">4-4-2 (Standard)</option>
+                        <option value="4-3-3">4-3-3 (Attacking)</option>
+                        <option value="4-2-3-1">4-2-3-1 (Modern)</option>
+                        <option value="3-5-2">3-5-2 (Wing Play)</option>
+                        <option value="3-4-3">3-4-3 (Offensive)</option>
+                        <option value="5-3-2">5-3-2 (Defensive)</option>
+                    </select>
+                </div>
+
+                <div class="transition-selector">
+                    <h3>Select Transition</h3>
+                    <select id="transition-type">
+                        <option value="attacking">Attacking Transition</option>
+                        <option value="defending">Defending Transition</option>
+                        <option value="pressing">High Press Transition</option>
+                        <option value="counter">Counter Attack</option>
+                    </select>
+                </div>
+
+                <button id="analyze-btn">Analyze Formation</button>
+            </div>
+
+            <div class="pitch-container">
+                <div class="football-pitch">
+                    <div class="pitch-grass">
+                        <div class="center-circle"></div>
+                        <div class="center-spot"></div>
+                        <div class="penalty-area left"></div>
+                        <div class="penalty-area right"></div>
+                        <div class="goal left"></div>
+                        <div class="goal right"></div>
+                        
+                        <!-- Players will be dynamically added here -->
+                        <div id="players-container" class="players-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analysis-panel">
+                <h3>Formation Analysis</h3>
+                <div id="analysis-content" class="analysis-content">
+                    <p>Select a formation and transition to see analysis</p>
+                </div>
+            </div>
+        </div>
+    </div>
+            <!-- Add to index.html -->
+<div class="comparison-mode">
+    <h3>Formation Comparison</h3>
+    <div class="comparison-container">
+        <div class="formation-a">
+            <select id="compare-formation-a">
+                <option value="4-4-2">4-4-2</option>
+                <option value="4-3-3">4-3-3</option>
+            </select>
+            <div class="mini-pitch" id="pitch-a"></div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="formation-b">
+            <select id="compare-formation-b">
+                <option value="4-3-3">4-3-3</option>
+                <option value="4-2-3-1">4-2-3-1</option>
+            </select>
+            <div class="mini-pitch" id="pitch-b"></div>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

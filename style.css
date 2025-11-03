@@ -1,0 +1,278 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+}
+
+.formation-controls {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.formation-controls h3 {
+    margin-bottom: 10px;
+    color: #ffcc00;
+}
+
+.formation-controls select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    font-weight: bold;
+}
+
+#analyze-btn {
+    width: 100%;
+    padding: 12px;
+    background: #ffcc00;
+    color: #1e3c72;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#analyze-btn:hover {
+    background: #ffd633;
+    transform: translateY(-2px);
+}
+
+.pitch-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.football-pitch {
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 2/3;
+    position: relative;
+    border: 2px solid white;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.pitch-grass {
+    width: 100%;
+    height: 100%;
+    background: #2e8b57;
+    position: relative;
+}
+
+.center-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30%;
+    height: 30%;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+.center-spot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+}
+
+.penalty-area {
+    position: absolute;
+    width: 15%;
+    height: 40%;
+    border: 2px solid white;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.penalty-area.left {
+    left: 0;
+    border-right: none;
+}
+
+.penalty-area.right {
+    right: 0;
+    border-left: none;
+}
+
+.goal {
+    position: absolute;
+    width: 2%;
+    height: 20%;
+    background: white;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.goal.left {
+    left: 0;
+}
+
+.goal.right {
+    right: 0;
+}
+
+.players-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.player {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #1e3c72;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    transition: all 0.5s ease;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.player:hover {
+    transform: scale(1.2);
+    background: #ffcc00;
+    color: #1e3c72;
+}
+
+.player.goalkeeper {
+    background: #8b0000;
+}
+
+.player.defender {
+    background: #1e3c72;
+}
+
+.player.midfielder {
+    background: #228b22;
+}
+
+.player.forward {
+    background: #b22222;
+}
+
+.analysis-panel {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.analysis-panel h3 {
+    margin-bottom: 15px;
+    color: #ffcc00;
+}
+
+.analysis-content {
+    line-height: 1.6;
+}
+
+.pros-cons {
+    margin-top: 15px;
+}
+
+.pros, .cons {
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.pros {
+    background: rgba(0, 128, 0, 0.3);
+    border-left: 4px solid green;
+}
+
+.cons {
+    background: rgba(255, 0, 0, 0.3);
+    border-left: 4px solid red;
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .formation-controls, .analysis-panel {
+        order: 2;
+    }
+    
+    .pitch-container {
+        order: 1;
+    }
+}
+/* Add to style.css */
+@keyframes playerMove {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.player.moving {
+    animation: playerMove 0.8s ease-in-out;
+    box-shadow: 0 0 15px yellow;
+}
+
+.formation-line {
+    position: absolute;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.5);
+    z-index: 5;
+    transition: all 1s ease;
+}
